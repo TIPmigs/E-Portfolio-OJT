@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>The OJT Chronicle | Miguel S. Perlado | Single Column Edition</title>
+  <!-- Vintage newspaper fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500;6..72,600;6..72,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e2dbc9;  /* aged paper background */
+      font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+
+    /* main newspaper wrapper - single column */
+    .newspaper {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #fef9e8;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2), 0 0 0 1px #dacaa0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* masthead */
+    .masthead {
+      text-align: center;
+      border-bottom: 4px double #3e2a1f;
+      padding: 2rem 1rem 1.2rem;
+      background: #fef5e3;
+    }
+    .masthead h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem;
+      letter-spacing: -0.5px;
+      font-weight: 800;
+      color: #2c1e12;
+      text-transform: uppercase;
+    }
+    .masthead .edition {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-top: 1px solid #b0976e;
+      display: inline-block;
+      padding-top: 6px;
+      margin-top: 8px;
+      font-weight: 500;
+      color: #5c3f28;
+    }
+    .date-line {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #d4bf96;
+      border-bottom: 1px solid #d4bf96;
+      padding: 0.4rem 1.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      background: #fbf4e4;
+      color: #4a3724;
+    }
+
+    /* single column content */
+    .newspaper-content {
+      padding: 2rem 2.5rem;
+    }
+
+    /* article styling */
+    .article {
+      margin-bottom: 2.5rem;
+      break-inside: avoid;
+    }
+    .article-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      border-bottom: 1px solid #decb9c;
+      margin-bottom: 1rem;
+      padding-bottom: 0.3rem;
+      color: #2f241b;
+      letter-spacing: -0.3px;
+    }
+    .article-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #7c5f42;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .byline {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-style: italic;
+      border-bottom: 1px dotted #decb9c;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .dropcap:first-letter {
+      font-size: 3.2rem;
+      float: left;
+      font-weight: 700;
+      line-height: 0.8;
+      margin-right: 0.6rem;
+      color: #7f5a38;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .figure-box {
+      background: #f7f0df;
+      border: 1px solid #e1cfaa;
+      padding: 0.9rem 1rem;
+      margin: 1.2rem 0;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: #5f4a2e;
+    }
+    .tool-tag {
+      display: inline-block;
+      background: #e7ddc8;
+      padding: 0.25rem 0.9rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      margin: 0.2rem 0.25rem;
+      border-radius: 30px;
+      color: #3f2c19;
+    }
+    hr.divider {
+      margin: 1.2rem 0;
+      border: 0;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, #cfbc8e, #cfbc8e 6px, transparent 6px, transparent 12px);
+    }
+    .pull-quote {
+      border-left: 4px solid #bd9b6b;
+      background: #fef8eb;
+      padding: 0.9rem 1.2rem;
+      font-style: italic;
+      font-size: 0.95rem;
+      margin: 1rem 0;
+    }
+    .portrait-circle {
+      background: #f1e8da;
+      border-radius: 50%;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 1rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #dcc29e;
+    }
+    .img-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.2rem 0;
+    }
+    .img-card {
+      flex: 1;
+      min-width: 120px;
+      background: #f6efdf;
+      border: 1px solid #e2cfaa;
+      border-radius: 12px;
+      padding: 0.8rem;
+      text-align: center;
+    }
+    .img-card i {
+      font-size: 2rem;
+      color: #b48b54;
+      margin-bottom: 0.5rem;
+    }
+    .img-card span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+    }
+    .credits-box {
+      background: #faf3e2;
+      padding: 0.8rem 1rem;
+      border-left: 4px solid #bc8f60;
+      margin: 1rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 700px) {
+      .newspaper-content {
+        padding: 1.2rem;
+      }
+      .masthead h1 {
+        font-size: 2.4rem;
+      }
+      .img-preview-row {
+        flex-direction: column;
+      }
+    }
+    footer {
+      background: #eedfc7;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      padding: 1rem;
+      border-top: 2px solid #cbbf9a;
+      color: #3e2c1c;
+    }
+    a {
+      color: #a5723e;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    ul, ol {
+      margin: 0.8rem 0 0.8rem 1.8rem;
+    }
+    li {
+      margin-bottom: 0.3rem;
+    }
+    p {
+      margin-bottom: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+<div class="newspaper">
+  <div class="masthead">
+    <h1>THE OJT EPITAPH</h1>
+    <div class="edition">Systems Analyst Portfolio · Special Edition</div>
+    <div class="date-line">
+      <span>Technological Institute of the Philippines · Manila</span>
+      <span>April 2023 · Quiapo, Manila</span>
+    </div>
+  </div>
+
+  <div class="newspaper-content">
+    <!-- SECTION 1: STUDENT PROFILE (portrait above credentials) -->
+    <div class="article">
+      <div class="article-title">Student Profile</div>
+      <div class="figure-box" style="border: 0px;"><img src="Wild-West-2x2.png" alt="" style="height: 400px; width: auto"></div>
+      <div class="credits-box" style="text-align: center;">
+        <i class="fas fa-id-card"></i> <strong>Contact & Credentials</strong><br>
+        perladomiguel7@gmail.com &nbsp;|&nbsp; +63 995 419 2956<br>
+        CIT 402 - IT42S1 | Systems Analyst Intern (SADT)
+      </div>
+      <p class="dropcap"><strong>Miguel S. Perlado</strong> is a graduating IT student at the Technological Institute of the Philippines, Manila, with deep passion for data engineering, business intelligence, and Full-stack Development. His academic background includes database management, Full-stack development, and Data Analysis. Throughout coursework, he focused on solving real-world inefficiencies using lean technical solutions.</p>
+      <p>Career aspirations: Data Engineer / Data Analyst. He believes in finding crucial insights on the fly using Python, SQL, and Power BI. This OJT at the Systems Analysis & Design Team allowed him to apply Python, Power BI, and web technologies to optimize support workflows, converting theory into measurable impact.</p>
+      <hr class="divider">
+      <p><strong>Key aspiration:</strong> Drive data-driven transformation in Philippine enterprises, combining technical depth with ethical computing.</p>
+    </div>
+
+    <!-- SECTION 2: COMPANY PROFILE -->
+    <div class="article">
+      <div class="article-title">Company Profile</div>
+      <p><strong>Mustard Seed Systems Corporation</strong> 
+      <p> Mustard Seed Systems Corporation (MSSC) is a premier Philippine-based provider of business and technology solutions for small and medium enterprises (SMEs), founded in 1999. Serving over 30,000 corporate clients, it acts as a one-stop shop for software (accounting, HRIS, CRM), hardware, cloud technology, and office security systems.</p>
+      <div class="figure-box" style="border: 0px;"><img src="MSSC-WEST.png" alt="" style="height: 400px; width: auto"></div>
+      <div class="figure-box"><strong>My Role:</strong> Systems Analyst Intern – responsible for ticket monitoring, BI Dashboard Creation, Automation of manual processes, and weekly analytical reports.</div>
+      <p>I collaborated with HR consultants and the SADT Technical support group, contributing to data integration and SLA monitoring. The culture emphasized process optimization, knowledge sharing, and innovation – my contributions improved operational visibility, streamlined workflows, and reduced manual reconciliation time.</p>
+    </div>
+
+    <!-- SECTION 3: BACKGROUND OF TRAINING PROJECT -->
+    <div class="article">
+      <div class="article-title">Background of the Training Project Involvement</div>
+      <p><strong>Projects involved:</strong> Ticket Monitoring & Analytics (Redmine and WIGS), DBF Watcher (FoxPro → Excel pipeline), Calendar Plus Web Scheduler.</p>
+      <p><strong>Main objectives:</strong> Ensure SLA compliant ticket responses, active ticket monitoring, enable real-time BI on support performance and ticket volume surges, automate conversion of legacy DBASE files to excel for Power BI usage, and develop a web-based ticket scheduling system tailored to the team's needs. These align directly with the company's goal of data-driven operations and client satisfaction.</p>
+      <p><strong>My specific responsibilities:</strong> Ticket Data gathering, data cleaning (Python/Pandas), building interactive Power BI dashboards, presenting weekly analytical findings, developing the DBF watcher, developing Calendar Plus, documenting projects, and training team members on the new reporting tools.</p>
+    </div>
+
+    <!-- SECTION 4: PROJECT INVOLVEMENT DELIVERABLES (with image placeholders) -->
+    <div class="article">
+      <div class="article-title">Project Involvement Deliverables</div>
+      <ul>
+        <li><strong>Redmine Ticket Dashboard (Power BI)</strong> – real-time SLA tracking, volume trends
+        <li><strong>WIGS Team Performance Dashboard</strong> – individual KPI monitoring 
+        <li><strong>DBF Watcher (Python + batch)</strong> – live conversion of FoxPro files to Excel 
+        <li><strong>Calendar Plus Web App</strong> – interactive scheduling with push/pull ticket logic 
+        <li><strong>Weekly Analytical Decks & SOP Wiki</strong> – internal knowledge base adopted by team.</li>
+      </ul>
+      
+      <!-- Image placeholders as requested -->
+      <div class="img-preview-row">
+        <div class="img-card">
+          <i class="fas fa-chart-pie"></i><br>
+          <span>Redmine BI Report</span>
+        </div>
+        <div class="img-card">
+          <i class="fas fa-chart-line"></i><br>
+          <span>WIGS BI Report</span>
+        </div>
+        <div class="img-card">
+          <i class="fas fa-calendar-alt"></i><br>
+          <span>Calendar Plus</span>
+        </div>
+      </div>
+      
+      <div class="figure-box"><i class="fas fa-chart-simple"></i> <strong>Impact:</strong> Provided Decision Making Insights · Provided Solutions for Legacy File Issues · Standardized Ticket Escalation through Calendar Plus.</div>
+      <p>These deliverables are now integrated into the company's monthly performance reviews and operational toolkit, directly contributing to the project's success and the organization's efficiency goals.</p>
+    </div>
+
+    <!-- SECTION 5: PROFESSIONAL LEARNING AND DEVELOPMENT -->
+    <div class="article">
+      <div class="article-title">Professional Learning & Development Achieved</div>
+      <p><strong>Skills & knowledge developed:</strong> Data storytelling, stakeholder presentations, proactive problem diagnosis, ethical data handling (NDA/confidentiality), and documentation discipline.</p>
+      <p><strong>Workplace & industry insights:</strong> Learned to navigate SLA environments, legacy system constraints, and cross-team communication. Understood that translating business needs into technical requirements is as valuable as coding itself.</p>
+      <p>The OJT taught me to embrace ambiguous projects, iterate with feedback, and maintain composure under tight deadlines. I transitioned from a supervised intern to an autonomous contributor trusted with client-sensitive data and script deployment. Real growth, I realized, happens when you take ownership of recurring pain points and solve them proactively.</p>
+    </div>
+
+    <!-- SECTION 6: MODERN TECHNIQUES, SKILLS, AND TOOLS -->
+    <div class="article">
+      <div class="article-title">Modern Techniques, Skills & Tools Used/Learned</div>
+      <div style="margin-bottom: 1rem;">
+        <span class="tool-tag">📊 Power BI</span><span class="tool-tag">🐍 Python/Pandas</span>
+        <span class="tool-tag">⚙️ ETL Pipelines</span><span class="tool-tag">🗄️ SQL/Excel Power Query</span>
+        <span class="tool-tag">🌐 NodeJS (Web App)</span>
+        <span class="tool-tag">🕸️ Redmine</span><span class="tool-tag">📋 Freshdesk</span>
+      </div>
+      <p><strong>Modern techniques applied:</strong> Agile project management (Scrum), real-time file watching, data lineage documentation, user-centered scheduling algorithms, legacy DB bridging. I developed a systematic approach to convert DBASE files into Power BI-compatible Excel streams.</p>
+      <p><strong>Soft skills in action:</strong> I facilitated data walkthroughs for non-technical stakeholders, balanced three concurrent workstreams (dashboard development, DBF watcher, calendar app), and maintained clear communication during remote collaboration. I also improved time management by prioritizing tasks across weekly sprints.</p>
+      <div class="figure-box">🎯 Example: Used DAX to create dynamic SLA heatmaps in Power BI – now used weekly by support leadership for capacity planning.</div>
+    </div>
+
+    <!-- SECTION 7: DISCIPLINE-RELATED SOLUTIONS INTEGRATED -->
+    <div class="article">
+      <div class="article-title">Discipline-Related Solutions Integrated into the Company</div>
+      <p><strong>How my IT coursework contributed:</strong> Database normalization principles guided the staging tables for Power BI. System Analysis & Design methodologies provided the framework for Calendar Plus requirements elicitation. Scripting languages (Python) directly enabled the DBF Watcher – a solution to a legacy data problem that the team had struggled with.</p>
+      <p><strong>Specific solutions provided:</strong></p>
+      <ul>
+        <li><strong>DBF Watcher:</strong> Eliminated manual data conversion for legacy payroll, now a permanent scheduled Windows task – saved 12+ person-hours monthly.</li>
+        <li><strong>Automated ticket data pipeline:</strong> Reduced manual column calculation by 90%, improving data accuracy for SLA reporting.</li>
+        <li><strong>Documentation:</strong> improving knowledge transfer among new hires and reducing onboarding time.</li>
+      </ul>
+      <div class="figure-box"><strong>Integration evidence:</strong> The DBF Watcher script is now part of the monthly payroll cycle; my Power BI dashboards are presented in quarterly business reviews; the Calendar Plus web app is piloted by the support team.</div>
+      <p>These discipline-driven solutions exemplify how classroom theory (ETL, data modeling, algorithm design) creates tangible operational value and cost savings for the organization.</p>
+    </div>
+
+    <!-- SECTION 8: SUMMARY OF OJT REFLECTION -->
+    <div class="article">
+      <div class="article-title">Summary of OJT Reflection</div>
+      <p><strong>Biggest challenges:</strong> Decoding undocumented FoxPro file structures without any prior documentation. I solved this through methodical reverse‑engineering, iterative testing, and building a resilient watcher script. <strong>Successes:</strong> Dashboards praised by department head, Calendar Plus adopted by support team, and positive feedback for data accuracy improvements that reduced reporting errors</p>
+      <p><strong>Personal growth:</strong> Evolved from a hesitant, instruction-following intern to a confident, proactive contributor. I now embrace ambiguous requirements, ask critical questions before diving into solutions, and deliver work that endures beyond my internship. I also improved my presentation skills – from nervous weekly reports to confident stakeholder walkthroughs.</p>
+      <p><strong>Key takeaways for future career:</strong> Automation is empathetic engineering – it solves real human friction rather than just technical problems. I plan to pursue certifications in Power BI Data Analyst and Azure Data Fundamentals, and apply these experiences to my future career environments. I will also carry forward the habit of documenting everything – code, decisions, processes – as it proved invaluable during knowledge transfer.</p>
+      <p><strong>How OJT helped me understand my field better:</strong> It grounded abstract data concepts (normalization, ETL, SDLC) into messy, real-world datasets with inconsistencies, missing values, and legacy quirks. Moving forward, I will integrate ETL best practices and collaborative tools into every software project I undertake, and I will approach every problem by first understanding the user's friction points.</p>
+      <div class="figure-box" style="border: 0px;"><img src="MicrosoftTeams-image.png" alt="" style="height: 400px; width: auto"></div>
+      <div class="pull-quote" style="font-size: 0.95rem;">— Miguel S. Perlado, Systems Analyst Intern, April 2023</div>
+    </div>
+
+    <!-- Final footer note inside content area -->
+    <div class="figure-box" style="background: #fef5e3; margin-top: 1rem;">
+      <strong>All OBTL Outcomes (SO1–SO6) Demonstrated</strong><br>
+      NDA compliant · Portfolio submitted to Technological Institute of the Philippines - College of Computer Studies
+    </div>
+  </div>
+
+  <footer>
+    <span>THE OJT CHRONICLE — Official e‑Portfolio | Technological Institute of the Philippines - College of Computer Studies</span><br>
+    <span>Miguel S. Perlado | Systems Analyst Intern | April 2023 | 8 Sections | Single Newspaper Edition</span>
+  </footer>
+</div>
+</body>
+</html>
